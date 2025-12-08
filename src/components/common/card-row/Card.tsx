@@ -1,30 +1,40 @@
 import Image from "next/image";
-import type { UnmissableItem } from "./constant";
+import { CardProps } from "./types";
 
-interface UnmissableCardProps {
-  data: UnmissableItem;
-}
-
-export function UnmissableCard({ data }: UnmissableCardProps) {
+export function Card({
+  data,
+  className = "",
+  bgCard = "#FAF8ED",
+  cardShadow,
+}: CardProps) {
   return (
     <article
-      className="
-        flex flex-col
-        w-full
-        max-w-[333px]
-        sm:w-[260px]
-        md:w-[333px]
-        h-auto
-        md:h-[383px]
+      className={`
+         flex flex-col
+        w-full max-w-[333px]
         rounded-[16px]
         border-2 border-white
         bg-[#FAF8ED]
         pt-2 pr-[7px] pb-[11px] pl-[7px]
-        shadow-[0_24px_90px_0_rgba(192,188,161,0.22)]
-      "
+        ${
+          cardShadow
+            ? "shadow-[4px_4px_26px_0px_rgba(0,0,0,0.1)]"
+            : "shadow-[0px_22px_90px_0px_rgba(192,188,161,0.22)]"
+        }
+        ${className}
+      `}
+      style={{ backgroundColor: bgCard }}
     >
       {/* Image */}
-      <div className="relative w-full h-[200px] sm:h-[210px] md:h-[222px] overflow-hidden rounded-[14px]">
+      <div
+        className="
+          relative
+          w-full
+          aspect-4/3
+          overflow-hidden
+          rounded-[14px]
+        "
+      >
         <Image
           src={data.image}
           alt={data.title}
@@ -42,7 +52,6 @@ export function UnmissableCard({ data }: UnmissableCardProps) {
             className="
               font-sans
               text-[11px]
-              sm:text-[10px]
               font-normal
               leading-[1.2]
               text-black
@@ -61,7 +70,6 @@ export function UnmissableCard({ data }: UnmissableCardProps) {
             mt-2.5
             font-sans
             text-[12px]
-            sm:text-[11px]
             font-semibold
             leading-6
             text-[#2D3134]
@@ -76,7 +84,6 @@ export function UnmissableCard({ data }: UnmissableCardProps) {
             mt-1.5
             font-sans
             text-[11.9px]
-            sm:text-[11px]
             font-normal
             leading-[1.2]
             text-[#5B5F62]
@@ -91,7 +98,6 @@ export function UnmissableCard({ data }: UnmissableCardProps) {
             mt-0.5
             font-sans
             text-[11.9px]
-            sm:text-[11px]
             font-normal
             leading-[1.2]
             text-[#5B5F62]
@@ -106,7 +112,6 @@ export function UnmissableCard({ data }: UnmissableCardProps) {
             mt-1.5
             font-sans
             text-[11.9px]
-            sm:text-[11px]
             font-normal
             leading-[1.2]
             text-[#5B5F62]

@@ -1,25 +1,15 @@
-import { SpotlightCard } from "./SpotlightCard";
 import { SPOTLIGHT_DATA } from "./constant";
-import { SectionHeader } from "../exclusive/SectionHeader";
+import { CardRow } from "@/components/common/card-row";
 
 export function SpotlightSection() {
   return (
     <section className="mt-[72px] w-full">
-      <SectionHeader title="Tonight’s Spotlight" />
-
-      <div
-        className="
-          mt-6
-          grid gap-6
-          sm:grid-cols-2
-          xl:grid-cols-4
-          justify-items-center
-        "
-      >
-        {SPOTLIGHT_DATA.map((item) => (
-          <SpotlightCard key={item.id} data={item} />
-        ))}
-      </div>
+      <CardRow
+        title="Tonight's Spotlight"
+        data={SPOTLIGHT_DATA}
+        bgCard="#FAF8ED"
+        cardShadow={false}
+      />
     </section>
   );
 }
