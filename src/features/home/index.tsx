@@ -11,24 +11,37 @@ import { HotWeekSection } from "./components/hot-week";
 import { SpotlightSection } from "./components/spotlight";
 import { UnmissableSection } from "./components/unmissable";
 
+import { FullWidth } from "@/components/layout/Shell";
 
-
-export function HomePage() {
+export function Home() {
   return (
     <main className="flex justify-center">
-      <div className="w-full max-w-[1440px] px-[39px] pb-16">
-        <HeroSection />
-        <SpotlightSection />
-        <HotWeekSection />
-        <UnmissableSection />
-        <ExclusiveSection />
-        <ForYouSection />
-        <BuzzingDestinationSection />
-        <BlazingDealsSection />
-        <HiddenGemsSection />
-        <ExploreGhanaSection />
-        <GhanaTopTenSection />
-        <GlobalHighlightsSection />
+      <div className="w-full">
+        {/* Primary constrained content */}
+        <div className="w-full max-w-[1440px] md:px-[39px] mx-auto">
+          <HeroSection />
+          <SpotlightSection />
+          <HotWeekSection />
+          <UnmissableSection />
+          <ExclusiveSection />
+          <ForYouSection />
+          <BuzzingDestinationSection />
+          <BlazingDealsSection />
+          <HiddenGemsSection />
+        </div>
+
+        {/* Full-bleed band with constrained inner content: Explore Ghana */}
+        <FullWidth className="bg-surface-card">
+          <div className="w-full max-w-[1440px] md:px-[39px] mx-auto">
+            <ExploreGhanaSection />
+            <GhanaTopTenSection />
+          </div>
+        </FullWidth>
+
+        {/* Remaining constrained content */}
+        <div className="w-full max-w-[1440px] md:px-[39px] pb-16 mx-auto">
+          <GlobalHighlightsSection />
+        </div>
       </div>
     </main>
   );

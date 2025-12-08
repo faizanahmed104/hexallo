@@ -19,7 +19,7 @@ export function ImageCardRow({
   const [showRightArrow, setShowRightArrow] = useState(true);
 
   const gridClasses = [
-    "grid gap-4 sm:gap-5 lg:gap-[24px]",
+    "grid gap-2.5",
     columns.sm && `sm:grid-cols-${columns.sm}`,
     columns.md && `md:grid-cols-${columns.md}`,
     columns.lg && `lg:grid-cols-${columns.lg}`,

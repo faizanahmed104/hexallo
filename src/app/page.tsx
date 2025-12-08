@@ -1,9 +1,8 @@
-// src/app/page.tsx
 import type { Metadata } from "next";
-import { Shell } from "@/components/layout/Shell";
+import { Shell, Constrained } from "@/components/layout/Shell";
 import { MainHeader } from "@/components/layout/MainHeader";
 import { MainFooter } from "@/components/layout/MainFooter";
-import { HomePage } from "@/features/home";
+import HomePage from "./(Home)/page";
 
 export const metadata: Metadata = {
   title: "Hexallo – Discover, Book & Enjoy",
@@ -13,11 +12,17 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <Shell>
-      <MainHeader />
+      <Constrained>
+        <MainHeader />
+      </Constrained>
+
       <main className="pb-12">
         <HomePage />
       </main>
-      <MainFooter />
+
+      <Constrained>
+        <MainFooter />
+      </Constrained>
     </Shell>
   );
 }

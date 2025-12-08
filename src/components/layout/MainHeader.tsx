@@ -48,7 +48,7 @@ function HeaderDropdown({ label, options }: HeaderDropdownProps) {
           className="
             absolute right-0 mt-1 w-[180px] rounded-md 
             bg-white py-1 shadow-card 
-            z-[9999]
+            z-9999
           "
         >
           {options.map((opt) => (
@@ -80,10 +80,8 @@ export function MainHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="relative z-[60] w-full">
-      {/* ------------------------------------------------ */}
+    <header className="relative z-60 w-full">
       {/* TOP BAR (hidden <= 1320px) */}
-      {/* ------------------------------------------------ */}
       <div className="h-[37px] bg-white text-[12px] leading-[1.4] text-[#6A6A6A] max-[1320px]:hidden">
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-[68px]">
           {/* left empty area (matches Figma) */}
@@ -179,13 +177,9 @@ export function MainHeader() {
         </div>
       </div>
 
-      {/* ------------------------------------------------ */}
-      {/* MIDDLE (BROWN) BAR - always visible */}
-      {/* desktop: logo + nav
-          <=1320px: logo + menu button */}
-      {/* ------------------------------------------------ */}
+      {/* MIDDLE (BROWN) BAR - always visible desktop: logo + nav <=1320px: logo + menu button*/}
       <div className="h-[37px] bg-brand-brown text-[12px] leading-[1.4] text-white">
-        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-[20px] md:px-[68px]">
+        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-5 md:px-[68px]">
           {/* logo */}
           <Link href="#" className="flex items-center gap-2 cursor-pointer">
             <div className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-navLight">
@@ -199,7 +193,7 @@ export function MainHeader() {
           {/* primary nav (only >1320px) */}
           <nav className="hidden min-[1321px]:flex items-center gap-6 font-inter">
             {PRIMARY_NAV.map((item, idx) => {
-              const isActive = idx === 0; // "Explore" active
+              const isActive = idx === 0; 
               return (
                 <div key={item.label} className="relative flex items-center">
                   <Link
@@ -234,9 +228,7 @@ export function MainHeader() {
         </div>
       </div>
 
-      {/* ------------------------------------------------ */}
       {/* BOTTOM BAR (CATEGORIES) - hidden <=1320px */}
-      {/* ------------------------------------------------ */}
       <div className="h-[37px] bg-grayHex-light text-[12px] leading-[1.4] text-[#6A6A6A] max-[1320px]:hidden">
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-end px-[68px]">
           <nav className="flex items-center gap-3.5 font-inter">
@@ -265,12 +257,10 @@ export function MainHeader() {
         </div>
       </div>
 
-      {/* ------------------------------------------------ */}
       {/* DROPDOWN MENU PANEL (for <=1320px, under brown bar) */}
-      {/* ------------------------------------------------ */}
       {menuOpen && (
-        <div className="min-[1321px]:hidden relative z-[70] bg-white shadow-[0_14px_40px_rgba(0,0,0,0.18)] border-t border-gray-100">
-          <div className="mx-auto max-w-[1440px] px-[20px] py-[18px] space-y-6">
+        <div className="min-[1321px]:hidden relative z-70 bg-white shadow-[0_14px_40px_rgba(0,0,0,0.18)] border-t border-gray-100">
+          <div className="mx-auto max-w-[1440px] px-5 py-[18px] space-y-6">
             {/* PRIMARY NAV */}
             <div className="space-y-2">
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#999]">

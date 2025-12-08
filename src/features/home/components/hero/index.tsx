@@ -2,18 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-
-type Slide = {
-  id: number;
-  image: string;
-};
-
-const SLIDES: Slide[] = [
-  { id: 1, image: "/images/home/hero/hero-1.jpg" },
-  { id: 2, image: "/images/home/hero/hero-2.jpg" },
-  { id: 3, image: "/images/home/hero/hero-3.jpg" },
-  { id: 4, image: "/images/home/hero/hero-3.jpg" },
-];
+import { SLIDES } from "./constant";
 
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -30,7 +19,7 @@ export function HeroSection() {
     <section className="mt-7 flex justify-center max-[640px]:px-4">
       <div className="w-full max-w-[1356px]">
         {/* slider container */}
-        <div className="relative h-[570px] max-[640px]:h-[420px] max-[480px]:h-[360px] overflow-hidden rounded-xl shadow-card">
+        <div className="relative h-[570px] max-[640px]:h-[420px] max-[480px]:h-[510px] overflow-hidden rounded-xl shadow-card">
           {SLIDES.map((slide, index) => (
             <div
               key={slide.id}

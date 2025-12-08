@@ -22,7 +22,7 @@ export function CardRow({
   const [showRightArrow, setShowRightArrow] = useState(true);
 
   const gridClasses = [
-    "grid gap-6 justify-items-center",
+    "grid gap-2.5 justify-items-center",
     columns.sm && `sm:grid-cols-${columns.sm}`,
     columns.md && `md:grid-cols-${columns.md}`,
     columns.lg && `lg:grid-cols-${columns.lg}`,

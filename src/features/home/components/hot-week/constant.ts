@@ -4,8 +4,8 @@ export type HotWeekItem = {
   title: string;
   time: string;
   location: string;
-  priceLabel: string; // e.g. "From"
-  priceValue: string; // e.g. "USD 89"
+  priceLabel: string; 
+  priceValue: string; 
   image: string;
 };
 

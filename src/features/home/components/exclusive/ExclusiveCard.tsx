@@ -6,9 +6,12 @@ export function ExclusiveCard({ card }: { card: ExclusiveCardData }) {
     <article
       className="
         relative
-        h-[316px] w-[665px]
+        w-full
         overflow-hidden
         rounded-[16px]
+        h-[220px]
+        sm:h-[260px]
+        md:h-[316px]
       "
     >
       {/* background image */}
@@ -17,19 +20,14 @@ export function ExclusiveCard({ card }: { card: ExclusiveCardData }) {
         alt={card.title}
         fill
         className="object-cover"
-        sizes="(max-width: 1440px) 665px, 665px"
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 665px"
       />
 
       {/* bottom overlay block from Figma */}
       <div
-        className="
-          absolute inset-x-0 bottom-0
-          h-[111px]
-          rounded-b-[15px]
-          bg-[#2D3134]/50
-          px-[27px] pt-[13px] pb-[17px]
-          flex flex-col justify-between
-        "
+        className={
+          "absolute inset-x-0 bottom-0 rounded-b-[15px] bg-[#2D3134]/50 px-6 pt-3 pb-4 flex flex-col justify-between"
+        }
       >
         <div className="space-y-2.5">
           {/* title */}
@@ -79,4 +77,3 @@ export function ExclusiveCard({ card }: { card: ExclusiveCardData }) {
     </article>
   );
 }
-

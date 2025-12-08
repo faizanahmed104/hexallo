@@ -1,9 +1,7 @@
-import React from "react";
+import { Home } from "@/features/home";
 
-type Props = {};
-
-const HomePage = (props: Props) => {
-  return <div>HomePage</div>;
+const HomePage = () => {
+  return <Home />;
 };
 
 export default HomePage;

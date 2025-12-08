@@ -3,7 +3,7 @@ import { UNMISSABLE_DATA } from "./constant";
 
 export function UnmissableSection() {
   return (
-    <section className="w-full mt-10">
+    <section className="mt-7 flex justify-center max-[640px]:px-4">
       <CardRow
         title="Unmissable"
         data={UNMISSABLE_DATA}

@@ -83,7 +83,7 @@ export function ExploreGhanaSection() {
   };
 
   return (
-    <section className="mt-[60px] md:mt-20 lg:mt-[105px] w-full rounded-[16px] md:rounded-3xl bg-surface pt-[18px] pb-5 ">
+    <section className="mt-12 flex flex-col max-[640px]:px-4 md:mt-20 lg:mt-[105px] w-full rounded-[16px] md:rounded-3xl bg-surface pt-[38px]">
       <SectionHeader title="Explore Ghana" />
 
       <div className="relative md:hidden mt-4">
